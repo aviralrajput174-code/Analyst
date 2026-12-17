@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint — SquadPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2D67E4',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#ECF3FF',
+        'on-primary-soft': '#1E2229',
+        'secondary': '#2D3137',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#C7714D',
+        'on-tertiary': '#1E2128',
+        'background': '#FAFBFD',
+        'on-background': '#1E2229',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E2229',
+        'surface-2': '#F4F5F8',
+        'on-surface-2': '#1E2229',
+        'ink': '#1E2229',
+        'ink-2': '#62666D',
+        'line': '#DEE1E6',
+        'inverse': '#22262D',
+        'on-inverse': '#FFFFFF',
+        'success': '#217B44',
+        'on-success': '#FFFFFF',
+        'success-soft': '#EAF6EE',
+        'warning': '#AB6C00',
+        'on-warning': '#0D0D0D',
+        'warning-soft': '#FDF4E3',
+        'danger': '#BE423F',
+        'on-danger': '#FFFFFF',
+        'danger-soft': '#FDECEC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar -->
+    <aside class="w-60 shrink-0 bg-surface border-r border-line min-h-[1024px] flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Workspace Switcher -->
+        <button type="button" class="w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded bg-surface-2 border border-line hover:bg-background transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            </span>
+            <span class="font-headline text-label-lg text-ink truncate" data-design-text-token="label-lg">SquadPulse</span>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-ink-2 shrink-0" aria-hidden="true">unfold_more</span>
+        </button>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm pb-1 font-label text-label-sm text-ink-2 uppercase tracking-wider" data-design-text-token="label-sm">Navigate</span>
+          <a href="../overview/Overview.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-ink-2 hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Overview</span>
+          </a>
+          <a href="../sprint/Sprint.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-primary-soft text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">calendar_today</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Sprint</span>
+          </a>
+          <a href="../analytics/Analytics.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-ink-2 hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Analytics</span>
+          </a>
+          <a href="../member/Member.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-ink-2 hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Member</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Workspace Footer -->
+      <div class="pt-gutter-md border-t border-line flex flex-col gap-gutter-sm">
+        <a href="../get-started/GetStarted.html" class="flex items-center justify-between px-gutter-sm py-1.5 rounded text-ink-2 hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Connect Repo</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-1.5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQwEUCO4mrgp_RUUupwYLb_r_tAggu8-d3gHEx_MOROpdwW3Ld1ELpMm1dSQoD4xD18HxZccBixvun-5Lr_kGH2Xv3IOv2TAVorGGPQv4Kq6UlXinKONJIkIVmfv0rcYqbk68iseuwQBywzAwTN4TbYtj_rYYR3K-rci8Y2jo6dcXSd7luyH5x9aLN17FPdDPZ1zF5mMym3PgtJEP-uD8tvw0UwQyFwBInOOZG6v90d_AaaJ7I5A" alt="Elena Rostova" class="w-7 h-7 rounded-full object-cover border border-line shrink-0">
+          <div class="min-w-0">
+            <p class="font-label text-label-sm text-ink truncate" data-design-text-token="label-sm">Elena Rostova</p>
+            <p class="font-mono text-mono-sm text-ink-2 truncate" data-design-text-token="mono-sm">Sprint 24</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- App Bar -->
+      <header class="h-16 bg-surface border-b border-line px-gutter-lg flex items-center justify-between shrink-0">
+        <h1 class="font-headline text-headline-lg text-ink" data-design-text-token="headline-lg">Sprint</h1>
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alerts" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread alerts" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- 1. Filter Chips -->
+        <section aria-label="Schedule Filters" class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: chip-filter-active -->
+          <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-primary-soft text-primary border border-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">All Sprints</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Releases</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Milestones</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Availability</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Code Freezes</span>
+          </button>
+        </section>
+
+        <!-- 2. Calendar & Schedule Panel -->
+        <section aria-label="Sprint Calendar and Schedule" class="bg-surface border border-line rounded-md overflow-hidden">
+          <!-- Calendar Top Bar -->
+          <div class="px-gutter-lg py-gutter-md border-b border-line flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <h2 class="font-headline text-headline-sm text-ink" data-design-text-token="headline-sm">December 2026</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-primary font-mono text-mono-sm" data-design-text-token="mono-sm">Dec 17 – Dec 31</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-2 border border-line font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Sprint 24</span>
+            </div>
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-1.5 rounded bg-primary text-on-primary hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Apply Schedule</span>
+            </button>
+          </div>
+
+          <!-- Quick Ranges + Side-by-side Two Months -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 border-b border-line">
+            <!-- Quick Ranges Column -->
+            <div class="lg:col-span-3 p-gutter-md bg-surface-2 border-b lg:border-b-0 lg:border-r border-line flex flex-col gap-gutter-xs">
+              <span class="px-2 py-1 font-label text-label-sm text-ink-2 uppercase tracking-wider" data-design-text-token="label-sm">Quick Ranges</span>
+              <button type="button" class="w-full text-left px-3 py-2 rounded bg-primary-soft text-primary font-label text-label-md" data-design-text-token="label-md">Sprint 24</button>
+              <button type="button" class="w-full text-left px-3 py-2 rounded text-ink-2 hover:bg-surface hover:text-ink font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">This Week</button>
+              <button type="button" class="w-full text-left px-3 py-2 rounded text-ink-2 hover:bg-surface hover:text-ink font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Release Window</button>
+              <button type="button" class="w-full text-left px-3 py-2 rounded text-ink-2 hover:bg-surface hover:text-ink font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Q4 Closure</button>
+            </div>
+
+            <!-- Two Months Side-by-Side -->
+            <div class="lg:col-span-9 p-gutter-md grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <!-- Month 1: December 2026 -->
+              <div>
+                <div class="flex items-center justify-between mb-gutter-sm">
+                  <span class="font-label text-label-md text-ink" data-design-text-token="label-md">December 2026</span>
+                  <span class="font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">W50–W53</span>
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center font-mono text-mono-sm">
+                  <span class="py-1 text-ink-2">Su</span><span class="py-1 text-ink-2">Mo</span><span class="py-1 text-ink-2">Tu</span><span class="py-1 text-ink-2">We</span><span class="py-1 text-ink-2">Th</span><span class="py-1 text-ink-2">Fr</span><span class="py-1 text-ink-2">Sa</span>
+                  <span></span><span></span><span class="py-1 text-ink-2">1</span><span class="py-1 text-ink-2">2</span><span class="py-1 text-ink-2">3</span><span class="py-1 text-ink-2">4</span><span class="py-1 text-ink-2">5</span>
+                  <span class="py-1 text-ink-2">6</span><span class="py-1 text-ink-2">7</span><span class="py-1 text-ink-2">8</span><span class="py-1 text-ink-2">9</span><span class="py-1 text-ink-2">10</span><span class="py-1 text-ink-2">11</span><span class="py-1 text-ink-2">12</span>
+                  <span class="py-1 text-ink-2">13</span><span class="py-1 text-ink-2">14</span><span class="py-1 text-ink-2">15</span><span class="py-1 text-ink-2">16</span>
+                  <span class="py-1 rounded-l bg-primary text-on-primary">17</span>
+                  <span class="py-1 bg-primary-soft text-primary">18</span>
+                  <span class="py-1 bg-primary-soft text-primary">19</span>
+                  <span class="py-1 bg-primary-soft text-primary">20</span>
+                  <span class="py-1 bg-primary-soft text-primary">21</span>
+                  <span class="py-1 bg-primary-soft text-primary">22</span>
+                  <span class="py-1 bg-primary-soft text-primary">23</span>
+                  <span class="py-1 bg-primary-soft text-primary">24</span>
+                  <span class="py-1 bg-primary-soft text-primary">25</span>
+                  <span class="py-1 bg-primary-soft text-primary">26</span>
+                  <span class="py-1 bg-primary-soft text-primary">27</span>
+                  <span class="py-1 bg-primary-soft text-primary">28</span>
+                  <span class="py-1 bg-primary-soft text-primary">29</span>
+                  <span class="py-1 bg-primary-soft text-primary">30</span>
+                  <span class="py-1 rounded-r bg-primary text-on-primary">31</span>
+                </div>
+              </div>
+
+              <!-- Month 2: January 2027 -->
+              <div>
+                <div class="flex items-center justify-between mb-gutter-sm">
+                  <span class="font-label text-label-md text-ink" data-design-text-token="label-md">January 2027</span>
+                  <span class="font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">W1–W5</span>
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center font-mono text-mono-sm">
+                  <span class="py-1 text-ink-2">Su</span><span class="py-1 text-ink-2">Mo</span><span class="py-1 text-ink-2">Tu</span><span class="py-1 text-ink-2">We</span><span class="py-1 text-ink-2">Th</span><span class="py-1 text-ink-2">Fr</span><span class="py-1 text-ink-2">Sa</span>
+                  <span></span><span></span><span></span><span></span><span></span><span class="py-1 text-ink">1</span><span class="py-1 text-ink">2</span>
+                  <span class="py-1 text-ink">3</span><span class="py-1 text-ink">4</span><span class="py-1 text-ink">5</span><span class="py-1 text-ink">6</span><span class="py-1 text-ink">7</span><span class="py-1 text-ink">8</span><span class="py-1 text-ink">9</span>
+                  <span class="py-1 text-ink">10</span><span class="py-1 text-ink">11</span><span class="py-1 text-ink">12</span><span class="py-1 text-ink">13</span><span class="py-1 text-ink">14</span><span class="py-1 text-ink">15</span><span class="py-1 text-ink">16</span>
+                  <span class="py-1 text-ink">17</span><span class="py-1 text-ink">18</span><span class="py-1 text-ink">19</span><span class="py-1 text-ink">20</span><span class="py-1 text-ink">21</span><span class="py-1 text-ink">22</span><span class="py-1 text-ink">23</span>
+                  <span class="py-1 text-ink">24</span><span class="py-1 text-ink">25</span><span class="py-1 text-ink">26</span><span class="py-1 text-ink">27</span><span class="py-1 text-ink">28</span><span class="py-1 text-ink">29</span><span class="py-1 text-ink">30</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Week Grid: Days Across, Hours Down, Event Blocks -->
+          <div class="p-gutter-md">
+            <div class="grid grid-cols-6 border border-line rounded overflow-hidden text-left">
+              <!-- Header Row -->
+              <div class="bg-surface-2 p-2 border-b border-r border-line font-mono text-mono-sm text-ink-2">UTC-8</div>
+              <div class="bg-primary-soft p-2 border-b border-r border-line font-label text-label-sm text-primary">Thu · Dec 17</div>
+              <div class="bg-surface-2 p-2 border-b border-r border-line font-label text-label-sm text-ink">Fri · Dec 18</div>
+              <div class="bg-surface-2 p-2 border-b border-r border-line font-label text-label-sm text-ink">Mon · Dec 21</div>
+              <div class="bg-surface-2 p-2 border-b border-r border-line font-label text-label-sm text-ink">Tue · Dec 22</div>
+              <div class="bg-surface-2 p-2 border-b border-line font-label text-label-sm text-ink">Wed–Thu · Dec 23–24</div>
+
+              <!-- 09:00 Row -->
+              <div class="p-2 border-b border-r border-line font-mono text-mono-sm text-ink-2 bg-surface-2">09:00</div>
+              <div class="p-2 border-b border-r border-line">
+                <div class="p-2 rounded bg-primary-soft border border-primary flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Sprint 24 Mid-Cycle Review</span>
+                  <span class="font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">45 min · Active</span>
+                </div>
+              </div>
+              <div class="p-2 border-b border-r border-line">
+                <div class="p-2 rounded bg-warning-soft border border-line flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-ink" data-design-text-token="label-sm">Backend API Freeze</span>
+                  <span class="font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">Full day · Milestone</span>
+                </div>
+              </div>
+              <div class="p-2 border-b border-r border-line">
+                <div class="p-2 rounded bg-surface-2 border border-line flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-ink" data-design-text-token="label-sm">Staging Deploy v2.14</span>
+                  <span class="font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">2 hrs · Scheduled</span>
+                </div>
+              </div>
+              <div class="p-2 border-b border-r border-line"></div>
+              <div class="p-2 border-b border-line">
+                <div class="p-2 rounded bg-success-soft border border-line flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Sprint 24 Code Complete</span>
+                  <span class="font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">Dec 23 · Full day · Milestone</span>
+                </div>
+              </div>
+
+              <!-- 13:00 Row -->
+              <div class="p-2 border-r border-line font-mono text-mono-sm text-ink-2 bg-surface-2">13:00</div>
+              <div class="p-2 border-r border-line"></div>
+              <div class="p-2 border-r border-line"></div>
+              <div class="p-2 border-r border-line"></div>
+              <div class="p-2 border-r border-line">
+                <div class="p-2 rounded bg-danger-soft border border-line flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-danger" data-design-text-token="label-sm">Security Pen-Test Audit</span>
+                  <span class="font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">4 hrs · Review</span>
+                </div>
+              </div>
+              <div class="p-2">
+                <div class="p-2 rounded bg-surface-2 border border-line flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-ink" data-design-text-token="label-sm">Team Retro &amp; Holiday Signoff</span>
+                  <span class="font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">Dec 24 · 1 hr · Pending</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Release Milestones List -->
+        <section aria-label="Release Milestones" class="bg-surface border border-line rounded-md overflow-hidden">
+          <header class="px-gutter-lg py-gutter-md border-b border-line flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-ink" data-design-text-token="headline-sm">Release Milestones</h2>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-surface-2 text-ink-2 border border-line font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">5</span>
+            </div>
+            <button type="button" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:opacity-80">
+              <span data-design-text-token="label-md">View All</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </header>
+
+          <ul class="divide-y divide-line">
+            <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">v2.14 Release Candidate</span>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-success font-label text-label-sm" data-design-text-token="label-sm">On Track</span>
+                </div>
+                <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Core Platform Squad · Release Engineering · Target: Dec 21 · 12 PRs pending</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">92%</p>
+                <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">completion</p>
+              </div>
+            </li>
+
+            <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">Auth Service Migration</span>
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-soft text-ink border border-line font-label text-label-sm" data-design-text-token="label-sm">At Risk</span>
+                </div>
+                <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Security Squad · Marcus · Target: Dec 23 · 5 PRs pending</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">78%</p>
+                <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">completion</p>
+              </div>
+            </li>
+
+            <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">Billing Webhook V2</span>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-success font-label text-label-sm" data-design-text-token="label-sm">Ready</span>
+                </div>
+                <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Payments Squad · Elena · Target: Dec 18 · 0 PRs pending</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">100%</p>
+                <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">completion</p>
+              </div>
+            </li>
+
+            <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">Mobile App SDK Bump</span>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-success font-label text-label-sm" data-design-text-token="label-sm">On Track</span>
+                </div>
+                <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Client Squad · Jordan · Target: Dec 22 · 3 PRs pending</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">85%</p>
+                <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">completion</p>
+              </div>
+            </li>
+
+            <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">Data Pipeline v3 Schema</span>
+                  <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-danger-soft text-danger font-label text-label-sm" data-design-text-token="label-sm">Delayed</span>
+                </div>
+                <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Infrastructure Squad · Priya · Target: Dec 24 · 8 PRs pending</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-md text-danger tabular-nums" data-design-text-token="mono-md">64%</p>
+                <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">completion</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

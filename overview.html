@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — SquadPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2D67E4',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#ECF3FF',
+        'on-primary-soft': '#1E2229',
+        'secondary': '#2D3137',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#C7714D',
+        'on-tertiary': '#1E2128',
+        'background': '#FAFBFD',
+        'on-background': '#1E2229',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E2229',
+        'surface-2': '#F4F5F8',
+        'on-surface-2': '#1E2229',
+        'ink': '#1E2229',
+        'ink-2': '#62666D',
+        'line': '#DEE1E6',
+        'inverse': '#22262D',
+        'on-inverse': '#FFFFFF',
+        'success': '#217B44',
+        'on-success': '#FFFFFF',
+        'success-soft': '#EAF6EE',
+        'warning': '#AB6C00',
+        'on-warning': '#0D0D0D',
+        'warning-soft': '#FDF4E3',
+        'danger': '#BE423F',
+        'on-danger': '#FFFFFF',
+        'danger-soft': '#FDECEC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar -->
+    <aside class="w-60 shrink-0 bg-surface border-r border-line min-h-[1024px] flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Workspace Switcher -->
+        <button type="button" class="w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded bg-surface-2 border border-line hover:bg-background transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            </span>
+            <span class="font-headline text-label-lg text-ink truncate" data-design-text-token="label-lg">SquadPulse</span>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-ink-2 shrink-0" aria-hidden="true">unfold_more</span>
+        </button>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm pb-1 font-label text-label-sm text-ink-2 uppercase tracking-wider" data-design-text-token="label-sm">Navigate</span>
+          <a href="../overview/Overview.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-primary-soft text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">dashboard</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Overview</span>
+          </a>
+          <a href="../sprint/Sprint.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-ink-2 hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_today</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Sprint</span>
+          </a>
+          <a href="../analytics/Analytics.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-ink-2 hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Analytics</span>
+          </a>
+          <a href="../member/Member.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-ink-2 hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Member</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Workspace Footer -->
+      <div class="pt-gutter-md border-t border-line flex flex-col gap-gutter-sm">
+        <a href="../get-started/GetStarted.html" class="flex items-center justify-between px-gutter-sm py-1.5 rounded text-ink-2 hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Connect Repo</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-1.5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQwEUCO4mrgp_RUUupwYLb_r_tAggu8-d3gHEx_MOROpdwW3Ld1ELpMm1dSQoD4xD18HxZccBixvun-5Lr_kGH2Xv3IOv2TAVorGGPQv4Kq6UlXinKONJIkIVmfv0rcYqbk68iseuwQBywzAwTN4TbYtj_rYYR3K-rci8Y2jo6dcXSd7luyH5x9aLN17FPdDPZ1zF5mMym3PgtJEP-uD8tvw0UwQyFwBInOOZG6v90d_AaaJ7I5A" alt="Elena Rostova" class="w-7 h-7 rounded-full object-cover border border-line shrink-0">
+          <div class="min-w-0">
+            <p class="font-label text-label-sm text-ink truncate" data-design-text-token="label-sm">Elena Rostova</p>
+            <p class="font-mono text-mono-sm text-ink-2 truncate" data-design-text-token="mono-sm">Sprint 24</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- App Bar -->
+      <header class="h-16 bg-surface border-b border-line px-gutter-lg flex items-center justify-between shrink-0">
+        <h1 class="font-headline text-headline-lg text-ink" data-design-text-token="headline-lg">Overview</h1>
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alerts" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread alerts" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- 1. Filter Chips -->
+        <section aria-label="Squad Filters" class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: chip-filter-active -->
+          <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-primary-soft text-primary border border-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">All Squads</span>
+          </button>
+          <!-- COMPONENT: chip-filter -->
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Core Backend</span>
+          </button>
+          <!-- COMPONENT: chip-filter -->
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Frontend Web</span>
+          </button>
+          <!-- COMPONENT: chip-filter -->
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Platform Infra</span>
+          </button>
+        </section>
+
+        <!-- 2. Stat Tiles -->
+        <section aria-label="Key Engineering Metrics" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- Tile 1: Team Velocity -->
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface border border-line rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-ink-2" data-design-text-token="label-md">Team Velocity</h2>
+              <span class="px-2 py-0.5 rounded-full bg-success-soft text-success font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+4 pts</span>
+            </header>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <p class="font-mono text-mono-lg text-ink tabular-nums" data-design-text-token="mono-lg">42 pts</p>
+              <svg class="w-20 h-8 shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true">
+                <polyline points="2,24 16,22 30,18 44,20 58,12 78,6" stroke="#2D67E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">vs last sprint · Target 40 pts</p>
+          </article>
+
+          <!-- Tile 2: Completion Rate -->
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface border border-line rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-ink-2" data-design-text-token="label-md">Completion Rate</h2>
+              <span class="px-2 py-0.5 rounded-full bg-success-soft text-success font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+3%</span>
+            </header>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <p class="font-mono text-mono-lg text-ink tabular-nums" data-design-text-token="mono-lg">88%</p>
+              <svg class="w-20 h-8 shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true">
+                <polyline points="2,22 18,19 34,21 50,14 64,11 78,8" stroke="#217B44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">vs Sprint 23 · Target 85%</p>
+          </article>
+
+          <!-- Tile 3: Open Pull Requests -->
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface border border-line rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-ink-2" data-design-text-token="label-md">Open Pull Requests</h2>
+              <span class="px-2 py-0.5 rounded-full bg-success-soft text-success font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">-5</span>
+            </header>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <p class="font-mono text-mono-lg text-ink tabular-nums" data-design-text-token="mono-lg">19</p>
+              <svg class="w-20 h-8 shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true">
+                <polyline points="2,8 18,12 34,10 50,17 64,20 78,24" stroke="#2D67E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">vs yesterday · Target &lt;15</p>
+          </article>
+
+          <!-- Tile 4: Active Blockers -->
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface border border-line rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-ink-2" data-design-text-token="label-md">Active Blockers</h2>
+              <span class="px-2 py-0.5 rounded-full bg-danger-soft text-danger font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+1</span>
+            </header>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <p class="font-mono text-mono-lg text-ink tabular-nums" data-design-text-token="mono-lg">3</p>
+              <svg class="w-20 h-8 shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true">
+                <polyline points="2,26 18,26 34,20 50,20 64,14 78,10" stroke="#BE423F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">vs last review · Target 0</p>
+          </article>
+        </section>
+
+        <!-- 3 & 4. Gauge Charts Grid -->
+        <section aria-label="Velocity and Cycle Time Gauges" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Chart 1: Sprint Velocity Trend -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-line rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-sm text-ink" data-design-text-token="headline-sm">Sprint Velocity Trend</h2>
+                <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Sprints 18-24</p>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-surface-2 border border-line font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">Current velocity in Sprint 24</span>
+            </header>
+
+            <div class="flex flex-col sm:flex-row items-center gap-gutter-xl">
+              <!-- Progress Ring Gauge -->
+              <div class="relative w-44 h-44 shrink-0 flex items-center justify-center">
+                <svg class="w-44 h-44 -rotate-90" viewBox="0 0 160 160" aria-hidden="true">
+                  <circle cx="80" cy="80" r="64" fill="none" stroke="#F4F5F8" stroke-width="14"></circle>
+                  <circle cx="80" cy="80" r="64" fill="none" stroke="#2D67E4" stroke-width="14" stroke-dasharray="402.12" stroke-dashoffset="48.25" stroke-linecap="round"></circle>
+                  <circle cx="80" cy="80" r="46" fill="none" stroke="#C7714D" stroke-width="6" stroke-dasharray="289.03" stroke-dashoffset="254.34" stroke-linecap="round"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span class="font-mono text-mono-lg text-ink tabular-nums" data-design-text-token="mono-lg">42 pts</span>
+                  <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">of 48 committed</span>
+                </div>
+              </div>
+
+              <!-- 3 Series Breakdown -->
+              <div class="flex-1 w-full flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm py-2 border-b border-line">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+                    <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Committed Points</span>
+                  </div>
+                  <span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">48 pts</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm py-2 border-b border-line">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+                    <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Delivered Points</span>
+                  </div>
+                  <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">42 pts</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm py-2">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-tertiary shrink-0"></span>
+                    <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Spillover Points</span>
+                  </div>
+                  <span class="font-mono text-mono-md text-ink-2 tabular-nums" data-design-text-token="mono-md">6 pts</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-line flex items-center justify-between text-ink-2">
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Current velocity in Sprint 24</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">88% attainment</span>
+            </footer>
+          </article>
+
+          <!-- Chart 2: Pull Request Cycle Time -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-line rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-sm text-ink" data-design-text-token="headline-sm">Pull Request Cycle Time</h2>
+                <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Last 14 Days</p>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-surface-2 border border-line font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">Target &lt;24 hrs</span>
+            </header>
+
+            <div class="flex flex-col sm:flex-row items-center gap-gutter-xl">
+              <!-- Segmented Progress Ring Gauge -->
+              <div class="relative w-44 h-44 shrink-0 flex items-center justify-center">
+                <svg class="w-44 h-44 -rotate-90" viewBox="0 0 160 160" aria-hidden="true">
+                  <circle cx="80" cy="80" r="64" fill="none" stroke="#F4F5F8" stroke-width="14"></circle>
+                  <!-- Code Review: 50% -->
+                  <circle cx="80" cy="80" r="64" fill="none" stroke="#2D67E4" stroke-width="14" stroke-dasharray="201.06 201.06" stroke-dashoffset="0"></circle>
+                  <!-- CI/CD Pipeline: 31% -->
+                  <circle cx="80" cy="80" r="64" fill="none" stroke="#2D3137" stroke-width="14" stroke-dasharray="124.66 277.46" stroke-dashoffset="-201.06"></circle>
+                  <!-- Queued Testing: 19% -->
+                  <circle cx="80" cy="80" r="64" fill="none" stroke="#C7714D" stroke-width="14" stroke-dasharray="76.40 325.72" stroke-dashoffset="-325.72"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span class="font-mono text-mono-lg text-ink tabular-nums" data-design-text-token="mono-lg">18.4 hrs</span>
+                  <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">median cycle</span>
+                </div>
+              </div>
+
+              <!-- 3 Series Breakdown -->
+              <div class="flex-1 w-full flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm py-2 border-b border-line">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+                    <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Code Review</span>
+                  </div>
+                  <span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">9.2 hrs</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm py-2 border-b border-line">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+                    <span class="font-label text-label-md text-ink" data-design-text-token="label-md">CI/CD Pipeline</span>
+                  </div>
+                  <span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">5.8 hrs</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm py-2">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-tertiary shrink-0"></span>
+                    <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Queued Testing</span>
+                  </div>
+                  <span class="font-mono text-mono-md text-ink-2 tabular-nums" data-design-text-token="mono-md">3.4 hrs</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-line flex items-center justify-between text-ink-2">
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Across 128 merged PRs</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">-2.1 hrs vs prior 14d</span>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

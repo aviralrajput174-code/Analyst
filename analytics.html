@@ -1,0 +1,563 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics — SquadPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2D67E4',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#ECF3FF',
+        'on-primary-soft': '#1E2229',
+        'secondary': '#2D3137',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#C7714D',
+        'on-tertiary': '#1E2128',
+        'background': '#FAFBFD',
+        'on-background': '#1E2229',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E2229',
+        'surface-2': '#F4F5F8',
+        'on-surface-2': '#1E2229',
+        'ink': '#1E2229',
+        'ink-2': '#62666D',
+        'line': '#DEE1E6',
+        'inverse': '#22262D',
+        'on-inverse': '#FFFFFF',
+        'success': '#217B44',
+        'on-success': '#FFFFFF',
+        'success-soft': '#EAF6EE',
+        'warning': '#AB6C00',
+        'on-warning': '#0D0D0D',
+        'warning-soft': '#FDF4E3',
+        'danger': '#BE423F',
+        'on-danger': '#FFFFFF',
+        'danger-soft': '#FDECEC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar -->
+    <aside class="w-60 shrink-0 bg-surface border-r border-line min-h-[1024px] flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Workspace Switcher -->
+        <button type="button" class="w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded bg-surface-2 border border-line hover:bg-background transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            </span>
+            <span class="font-headline text-label-lg text-ink truncate" data-design-text-token="label-lg">SquadPulse</span>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-ink-2 shrink-0" aria-hidden="true">unfold_more</span>
+        </button>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm pb-1 font-label text-label-sm text-ink-2 uppercase tracking-wider" data-design-text-token="label-sm">Navigate</span>
+          <a href="../overview/Overview.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-ink-2 hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Overview</span>
+          </a>
+          <a href="../sprint/Sprint.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-ink-2 hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_today</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Sprint</span>
+          </a>
+          <a href="../analytics/Analytics.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-primary-soft text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">bar_chart</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Analytics</span>
+          </a>
+          <a href="../member/Member.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-ink-2 hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Member</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Workspace Footer -->
+      <div class="pt-gutter-md border-t border-line flex flex-col gap-gutter-sm">
+        <a href="../get-started/GetStarted.html" class="flex items-center justify-between px-gutter-sm py-1.5 rounded text-ink-2 hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Connect Repo</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-1.5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQwEUCO4mrgp_RUUupwYLb_r_tAggu8-d3gHEx_MOROpdwW3Ld1ELpMm1dSQoD4xD18HxZccBixvun-5Lr_kGH2Xv3IOv2TAVorGGPQv4Kq6UlXinKONJIkIVmfv0rcYqbk68iseuwQBywzAwTN4TbYtj_rYYR3K-rci8Y2jo6dcXSd7luyH5x9aLN17FPdDPZ1zF5mMym3PgtJEP-uD8tvw0UwQyFwBInOOZG6v90d_AaaJ7I5A" alt="Elena Rostova" class="w-7 h-7 rounded-full object-cover border border-line shrink-0">
+          <div class="min-w-0">
+            <p class="font-label text-label-sm text-ink truncate" data-design-text-token="label-sm">Elena Rostova</p>
+            <p class="font-mono text-mono-sm text-ink-2 truncate" data-design-text-token="mono-sm">Sprint 24</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- App Bar -->
+      <header class="h-16 bg-surface border-b border-line px-gutter-lg flex items-center justify-between shrink-0">
+        <h1 class="font-headline text-headline-lg text-ink" data-design-text-token="headline-lg">Analytics</h1>
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alerts" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread alerts" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- 1. Filter Chips -->
+        <section aria-label="Squad Filters" class="flex flex-wrap items-center gap-gutter-sm">
+          <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-primary-soft text-primary border border-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">All Squads</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Core Backend</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Frontend Web</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Infrastructure</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-surface text-ink-2 border border-line hover:bg-surface-2 hover:text-ink transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Data Pipeline</span>
+          </button>
+        </section>
+
+        <!-- 2. Stat Tiles -->
+        <section aria-label="Analytics Summary" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface border border-line rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-ink-2" data-design-text-token="label-md">Velocity</h2>
+              <span class="px-2 py-0.5 rounded-full bg-success-soft text-success font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+4 pts</span>
+            </header>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <p class="font-mono text-mono-lg text-ink tabular-nums" data-design-text-token="mono-lg">42 pts</p>
+              <svg class="w-20 h-8 shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true">
+                <polyline points="2,24 18,20 34,22 50,15 64,12 78,7" stroke="#2D67E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">vs Sprint 23 · Goal 45 pts</p>
+          </article>
+
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface border border-line rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-ink-2" data-design-text-token="label-md">Completion Rate</h2>
+              <span class="px-2 py-0.5 rounded-full bg-success-soft text-success font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+3.5%</span>
+            </header>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <p class="font-mono text-mono-lg text-ink tabular-nums" data-design-text-token="mono-lg">88%</p>
+              <svg class="w-20 h-8 shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true">
+                <polyline points="2,20 18,18 34,19 50,13 64,11 78,8" stroke="#217B44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">vs last sprint · Target 85%</p>
+          </article>
+
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface border border-line rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-ink-2" data-design-text-token="label-md">PR Throughput</h2>
+              <span class="px-2 py-0.5 rounded-full bg-success-soft text-success font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+12</span>
+            </header>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <p class="font-mono text-mono-lg text-ink tabular-nums" data-design-text-token="mono-lg">128</p>
+              <svg class="w-20 h-8 shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true">
+                <polyline points="2,25 18,21 34,16 50,14 64,9 78,6" stroke="#2D67E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">vs last month · Goal 120</p>
+          </article>
+
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface border border-line rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-ink-2" data-design-text-token="label-md">Cycle Time</h2>
+              <span class="px-2 py-0.5 rounded-full bg-success-soft text-success font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">-0.4d</span>
+            </header>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <p class="font-mono text-mono-lg text-ink tabular-nums" data-design-text-token="mono-lg">3.2 days</p>
+              <svg class="w-20 h-8 shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true">
+                <polyline points="2,10 18,13 34,15 50,18 64,21 78,24" stroke="#217B44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">vs 30-day avg · Target &lt;3.5d</p>
+          </article>
+        </section>
+
+        <!-- 3 & 4. Charts Grid -->
+        <section aria-label="Historical Trends and Service Throughput" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Chart 1: Historical Velocity Trend -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-line rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-sm text-ink" data-design-text-token="headline-sm">Historical Velocity Trend</h2>
+                <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Last 6 Sprints</p>
+              </div>
+              <div class="flex items-center gap-gutter-md text-label-sm">
+                <span class="inline-flex items-center gap-1.5 text-ink-2"><span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span>Committed Points</span>
+                <span class="inline-flex items-center gap-1.5 text-ink-2"><span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>Completed Points</span>
+                <span class="inline-flex items-center gap-1.5 text-ink-2"><span class="w-2.5 h-2.5 rounded-sm bg-tertiary"></span>Spillover Points</span>
+              </div>
+            </header>
+            <div class="pt-gutter-sm">
+              <svg class="w-full h-48" viewBox="0 0 480 180" fill="none" aria-label="Historical Velocity Trend bar chart">
+                <line x1="36" y1="20" x2="468" y2="20" stroke="#DEE1E6" stroke-dasharray="3 3"></line>
+                <line x1="36" y1="60" x2="468" y2="60" stroke="#DEE1E6" stroke-dasharray="3 3"></line>
+                <line x1="36" y1="100" x2="468" y2="100" stroke="#DEE1E6" stroke-dasharray="3 3"></line>
+                <line x1="36" y1="140" x2="468" y2="140" stroke="#DEE1E6"></line>
+                <!-- S19 -->
+                <rect x="52" y="34" width="14" height="106" rx="2" fill="#2D3137"></rect>
+                <rect x="68" y="38" width="14" height="102" rx="2" fill="#2D67E4"></rect>
+                <rect x="84" y="132" width="14" height="8" rx="2" fill="#C7714D"></rect>
+                <text x="75" y="162" text-anchor="middle" fill="#62666D" font-size="11" font-family="JetBrains Mono">S19</text>
+                <!-- S20 -->
+                <rect x="122" y="42" width="14" height="98" rx="2" fill="#2D3137"></rect>
+                <rect x="138" y="54" width="14" height="86" rx="2" fill="#2D67E4"></rect>
+                <rect x="154" y="122" width="14" height="18" rx="2" fill="#C7714D"></rect>
+                <text x="145" y="162" text-anchor="middle" fill="#62666D" font-size="11" font-family="JetBrains Mono">S20</text>
+                <!-- S21 -->
+                <rect x="192" y="38" width="14" height="102" rx="2" fill="#2D3137"></rect>
+                <rect x="208" y="44" width="14" height="96" rx="2" fill="#2D67E4"></rect>
+                <rect x="224" y="128" width="14" height="12" rx="2" fill="#C7714D"></rect>
+                <text x="215" y="162" text-anchor="middle" fill="#62666D" font-size="11" font-family="JetBrains Mono">S21</text>
+                <!-- S22 -->
+                <rect x="262" y="24" width="14" height="116" rx="2" fill="#2D3137"></rect>
+                <rect x="278" y="32" width="14" height="108" rx="2" fill="#2D67E4"></rect>
+                <rect x="294" y="124" width="14" height="16" rx="2" fill="#C7714D"></rect>
+                <text x="285" y="162" text-anchor="middle" fill="#62666D" font-size="11" font-family="JetBrains Mono">S22</text>
+                <!-- S23 -->
+                <rect x="332" y="46" width="14" height="94" rx="2" fill="#2D3137"></rect>
+                <rect x="348" y="50" width="14" height="90" rx="2" fill="#2D67E4"></rect>
+                <rect x="364" y="130" width="14" height="10" rx="2" fill="#C7714D"></rect>
+                <text x="355" y="162" text-anchor="middle" fill="#62666D" font-size="11" font-family="JetBrains Mono">S23</text>
+                <!-- S24 -->
+                <rect x="402" y="28" width="14" height="112" rx="2" fill="#2D3137"></rect>
+                <rect x="418" y="38" width="14" height="102" rx="2" fill="#2D67E4"></rect>
+                <rect x="434" y="126" width="14" height="14" rx="2" fill="#C7714D"></rect>
+                <text x="425" y="162" text-anchor="middle" fill="#2D67E4" font-size="11" font-weight="600" font-family="JetBrains Mono">S24</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Chart 2: Throughput by Service -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-line rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-sm text-ink" data-design-text-token="headline-sm">Throughput by Service</h2>
+                <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Sprint 24</p>
+              </div>
+              <div class="flex items-center gap-gutter-md text-label-sm">
+                <span class="inline-flex items-center gap-1.5 text-ink-2"><span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>API Services</span>
+                <span class="inline-flex items-center gap-1.5 text-ink-2"><span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span>Web Frontend</span>
+                <span class="inline-flex items-center gap-1.5 text-ink-2"><span class="w-2.5 h-2.5 rounded-sm bg-tertiary"></span>Data &amp; Storage</span>
+              </div>
+            </header>
+            <div class="flex flex-col gap-gutter-md py-gutter-sm">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-ink" data-design-text-token="label-md">API Services</span>
+                  <span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">58 PRs · 45%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-surface-2 overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 45%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Web Frontend</span>
+                  <span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">44 PRs · 34%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-surface-2 overflow-hidden">
+                  <div class="h-full bg-secondary rounded-full" style="width: 34%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Data &amp; Storage</span>
+                  <span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">26 PRs · 21%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-surface-2 overflow-hidden">
+                  <div class="h-full bg-tertiary rounded-full" style="width: 21%;"></div>
+                </div>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-line flex items-center justify-between text-ink-2">
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Total merged pull requests</span>
+              <span class="font-mono text-mono-sm text-ink tabular-nums" data-design-text-token="mono-sm">128 PRs</span>
+            </footer>
+          </article>
+        </section>
+
+        <!-- 5. Data Table: 6 columns, 10 rows -->
+        <section aria-label="Sprint History Table">
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-line rounded-md overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-2 border-b border-line">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-2.5"><span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Sprint</span></th>
+                  <th scope="col" class="px-gutter-md py-2.5"><span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Status</span></th>
+                  <th scope="col" class="px-gutter-md py-2.5"><span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Team Lead</span></th>
+                  <th scope="col" class="px-gutter-md py-2.5 text-right"><span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Velocity</span></th>
+                  <th scope="col" class="px-gutter-md py-2.5 text-right"><span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">Completion</span></th>
+                  <th scope="col" class="px-gutter-md py-2.5 text-right"><span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">PR Count</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                <tr class="hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-3"><span class="font-label text-label-md text-ink" data-design-text-token="label-md">Sprint 24</span></td>
+                  <td class="px-gutter-md py-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-soft text-primary font-label text-label-sm" data-design-text-token="label-sm">Active</span></td>
+                  <td class="px-gutter-md py-3"><div class="flex items-center gap-2"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBVMXnl6tX4QmNM72l2ugcnb3y8TczE52UEzDbEFQ_KbkzNs98669tY1gGR2xq5Uu9rPVNI047_Il-t3bWiSw6HaTcCkyWOHRQtjCQ8i0kE6aVb_Vpwjs3CWcA1lIaUag-2n7IFMGtR4iYVzjrOtcfw6WtpbXWtm8abPKooon5309gpbguBNilYeKSn7oKVf3LS8ntK4Bb0mlXfPggXGjJk5ZzSwBLjG-UoUrsJprNbmmVy1LtQKo1v" alt="Marcus" class="w-6 h-6 rounded-full object-cover"><span class="font-body text-body-md text-ink" data-design-text-token="body-md">Marcus</span></div></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">42 pts</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">88%</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink-2 tabular-nums" data-design-text-token="mono-md">24 PRs</span></td>
+                </tr>
+                <tr class="hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-3"><span class="font-label text-label-md text-ink" data-design-text-token="label-md">Sprint 23</span></td>
+                  <td class="px-gutter-md py-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-success font-label text-label-sm" data-design-text-token="label-sm">Completed</span></td>
+                  <td class="px-gutter-md py-3"><div class="flex items-center gap-2"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBVMXnl6tX4QmNM72l2ugcnb3y8TczE52UEzDbEFQ_KbkzNs98669tY1gGR2xq5Uu9rPVNI047_Il-t3bWiSw6HaTcCkyWOHRQtjCQ8i0kE6aVb_Vpwjs3CWcA1lIaUag-2n7IFMGtR4iYVzjrOtcfw6WtpbXWtm8abPKooon5309gpbguBNilYeKSn7oKVf3LS8ntK4Bb0mlXfPggXGjJk5ZzSwBLjG-UoUrsJprNbmmVy1LtQKo1v" alt="Marcus" class="w-6 h-6 rounded-full object-cover"><span class="font-body text-body-md text-ink" data-design-text-token="body-md">Marcus</span></div></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">38 pts</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">92%</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink-2 tabular-nums" data-design-text-token="mono-md">21 PRs</span></td>
+                </tr>
+                <tr class="hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-3"><span class="font-label text-label-md text-ink" data-design-text-token="label-md">Sprint 22</span></td>
+                  <td class="px-gutter-md py-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-success font-label text-label-sm" data-design-text-token="label-sm">Completed</span></td>
+                  <td class="px-gutter-md py-3"><div class="flex items-center gap-2"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDQwEUCO4mrgp_RUUupwYLb_r_tAggu8-d3gHEx_MOROpdwW3Ld1ELpMm1dSQoD4xD18HxZccBixvun-5Lr_kGH2Xv3IOv2TAVorGGPQv4Kq6UlXinKONJIkIVmfv0rcYqbk68iseuwQBywzAwTN4TbYtj_rYYR3K-rci8Y2jo6dcXSd7luyH5x9aLN17FPdDPZ1zF5mMym3PgtJEP-uD8tvw0UwQyFwBInOOZG6v90d_AaaJ7I5A" alt="Elena" class="w-6 h-6 rounded-full object-cover"><span class="font-body text-body-md text-ink" data-design-text-token="body-md">Elena</span></div></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">45 pts</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">85%</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink-2 tabular-nums" data-design-text-token="mono-md">27 PRs</span></td>
+                </tr>
+                <tr class="hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-3"><span class="font-label text-label-md text-ink" data-design-text-token="label-md">Sprint 21</span></td>
+                  <td class="px-gutter-md py-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-success font-label text-label-sm" data-design-text-token="label-sm">Completed</span></td>
+                  <td class="px-gutter-md py-3"><div class="flex items-center gap-2"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBVMXnl6tX4QmNM72l2ugcnb3y8TczE52UEzDbEFQ_KbkzNs98669tY1gGR2xq5Uu9rPVNI047_Il-t3bWiSw6HaTcCkyWOHRQtjCQ8i0kE6aVb_Vpwjs3CWcA1lIaUag-2n7IFMGtR4iYVzjrOtcfw6WtpbXWtm8abPKooon5309gpbguBNilYeKSn7oKVf3LS8ntK4Bb0mlXfPggXGjJk5ZzSwBLjG-UoUrsJprNbmmVy1LtQKo1v" alt="Marcus" class="w-6 h-6 rounded-full object-cover"><span class="font-body text-body-md text-ink" data-design-text-token="body-md">Marcus</span></div></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">40 pts</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">90%</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink-2 tabular-nums" data-design-text-token="mono-md">22 PRs</span></td>
+                </tr>
+                <tr class="hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-3"><span class="font-label text-label-md text-ink" data-design-text-token="label-md">Sprint 20</span></td>
+                  <td class="px-gutter-md py-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-success font-label text-label-sm" data-design-text-token="label-sm">Completed</span></td>
+                  <td class="px-gutter-md py-3"><div class="flex items-center gap-2"><img src="https://lh3.googleusercontent.com/aida/ALJJyrA0OvfHpqspnSjpDVWNpiK7rIk3IFsv-qZDzCJAh7dXLNMXwQj6lu3BYkTpZfiVbxIFLgZ418aiHp5MbP_Ojh82bO8I14EWknBIaSK8VEKUicMonY_fK-2BOaQ7etrESNI_624t_ccWkCNXxolWdrVUrb6-KhRrDN9Le9-7YLkrHlEx_Jp_DzWRaNDqxnfEjEWGDBBoGlj7CawVFCZg3MBp7ZvolDvwu2NcZbNAVqhZkkGN4JZq" alt="Devon" class="w-6 h-6 rounded-full object-cover"><span class="font-body text-body-md text-ink" data-design-text-token="body-md">Devon</span></div></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">36 pts</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">78%</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink-2 tabular-nums" data-design-text-token="mono-md">19 PRs</span></td>
+                </tr>
+                <tr class="hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-3"><span class="font-label text-label-md text-ink" data-design-text-token="label-md">Sprint 19</span></td>
+                  <td class="px-gutter-md py-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-success font-label text-label-sm" data-design-text-token="label-sm">Completed</span></td>
+                  <td class="px-gutter-md py-3"><div class="flex items-center gap-2"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBVMXnl6tX4QmNM72l2ugcnb3y8TczE52UEzDbEFQ_KbkzNs98669tY1gGR2xq5Uu9rPVNI047_Il-t3bWiSw6HaTcCkyWOHRQtjCQ8i0kE6aVb_Vpwjs3CWcA1lIaUag-2n7IFMGtR4iYVzjrOtcfw6WtpbXWtm8abPKooon5309gpbguBNilYeKSn7oKVf3LS8ntK4Bb0mlXfPggXGjJk5ZzSwBLjG-UoUrsJprNbmmVy1LtQKo1v" alt="Marcus" class="w-6 h-6 rounded-full object-cover"><span class="font-body text-body-md text-ink" data-design-text-token="body-md">Marcus</span></div></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">44 pts</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">95%</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink-2 tabular-nums" data-design-text-token="mono-md">26 PRs</span></td>
+                </tr>
+                <tr class="hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-3"><span class="font-label text-label-md text-ink" data-design-text-token="label-md">Sprint 18</span></td>
+                  <td class="px-gutter-md py-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-success font-label text-label-sm" data-design-text-token="label-sm">Completed</span></td>
+                  <td class="px-gutter-md py-3"><div class="flex items-center gap-2"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAsnPXeQ2jqgkck4vGUH30ta6NZQchEKtvKxXklckDWJZMpi1zDa_svgpqs2EghLWcVTamOqb1qK6KHPe9-bVTNePz-QUdVZhsIYeMvIP5M_lKIzreRXid1Vz5hVrjVLsJlnp2vazr6bdzsOjf8iMZOXfz_N4IctfcmsOxccF_fGDU-kWu9xEa4NyC5eHHvcni6cSdwizz3fl3sglaaYLaHDXtTek4IjqPH3PbFmaFHUdvYxM9VWg" alt="Priya" class="w-6 h-6 rounded-full object-cover"><span class="font-body text-body-md text-ink" data-design-text-token="body-md">Priya</span></div></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">39 pts</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">89%</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink-2 tabular-nums" data-design-text-token="mono-md">20 PRs</span></td>
+                </tr>
+                <tr class="hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-3"><span class="font-label text-label-md text-ink" data-design-text-token="label-md">Sprint 17</span></td>
+                  <td class="px-gutter-md py-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-success font-label text-label-sm" data-design-text-token="label-sm">Completed</span></td>
+                  <td class="px-gutter-md py-3"><div class="flex items-center gap-2"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDQwEUCO4mrgp_RUUupwYLb_r_tAggu8-d3gHEx_MOROpdwW3Ld1ELpMm1dSQoD4xD18HxZccBixvun-5Lr_kGH2Xv3IOv2TAVorGGPQv4Kq6UlXinKONJIkIVmfv0rcYqbk68iseuwQBywzAwTN4TbYtj_rYYR3K-rci8Y2jo6dcXSd7luyH5x9aLN17FPdDPZ1zF5mMym3PgtJEP-uD8tvw0UwQyFwBInOOZG6v90d_AaaJ7I5A" alt="Elena" class="w-6 h-6 rounded-full object-cover"><span class="font-body text-body-md text-ink" data-design-text-token="body-md">Elena</span></div></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">41 pts</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">91%</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink-2 tabular-nums" data-design-text-token="mono-md">23 PRs</span></td>
+                </tr>
+                <tr class="hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-3"><span class="font-label text-label-md text-ink" data-design-text-token="label-md">Sprint 16</span></td>
+                  <td class="px-gutter-md py-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-success font-label text-label-sm" data-design-text-token="label-sm">Completed</span></td>
+                  <td class="px-gutter-md py-3"><div class="flex items-center gap-2"><img src="https://lh3.googleusercontent.com/aida/ALJJyrA0OvfHpqspnSjpDVWNpiK7rIk3IFsv-qZDzCJAh7dXLNMXwQj6lu3BYkTpZfiVbxIFLgZ418aiHp5MbP_Ojh82bO8I14EWknBIaSK8VEKUicMonY_fK-2BOaQ7etrESNI_624t_ccWkCNXxolWdrVUrb6-KhRrDN9Le9-7YLkrHlEx_Jp_DzWRaNDqxnfEjEWGDBBoGlj7CawVFCZg3MBp7ZvolDvwu2NcZbNAVqhZkkGN4JZq" alt="Devon" class="w-6 h-6 rounded-full object-cover"><span class="font-body text-body-md text-ink" data-design-text-token="body-md">Devon</span></div></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">37 pts</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">84%</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink-2 tabular-nums" data-design-text-token="mono-md">18 PRs</span></td>
+                </tr>
+                <tr class="hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-3"><span class="font-label text-label-md text-ink" data-design-text-token="label-md">Sprint 15</span></td>
+                  <td class="px-gutter-md py-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-success font-label text-label-sm" data-design-text-token="label-sm">Completed</span></td>
+                  <td class="px-gutter-md py-3"><div class="flex items-center gap-2"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAsnPXeQ2jqgkck4vGUH30ta6NZQchEKtvKxXklckDWJZMpi1zDa_svgpqs2EghLWcVTamOqb1qK6KHPe9-bVTNePz-QUdVZhsIYeMvIP5M_lKIzreRXid1Vz5hVrjVLsJlnp2vazr6bdzsOjf8iMZOXfz_N4IctfcmsOxccF_fGDU-kWu9xEa4NyC5eHHvcni6cSdwizz3fl3sglaaYLaHDXtTek4IjqPH3PbFmaFHUdvYxM9VWg" alt="Priya" class="w-6 h-6 rounded-full object-cover"><span class="font-body text-body-md text-ink" data-design-text-token="body-md">Priya</span></div></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">35 pts</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink tabular-nums" data-design-text-token="mono-md">86%</span></td>
+                  <td class="px-gutter-md py-3 text-right"><span class="font-mono text-mono-md text-ink-2 tabular-nums" data-design-text-token="mono-md">17 PRs</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. Sprint Pull Requests Ranked List (8 rows) -->
+        <section aria-label="Sprint Pull Requests" class="bg-surface border border-line rounded-md overflow-hidden">
+          <header class="px-gutter-lg py-gutter-md border-b border-line flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-ink" data-design-text-token="headline-sm">Sprint Pull Requests</h2>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-surface-2 text-ink-2 border border-line font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">128</span>
+            </div>
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-1.5 rounded bg-surface text-ink border border-line hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-ink-2" aria-hidden="true">download</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Export CSV</span>
+            </button>
+          </header>
+
+          <ol class="divide-y divide-line">
+            <li class="px-gutter-lg py-3 flex items-center justify-between gap-gutter-md hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-6 font-mono text-mono-sm text-ink-2 tabular-nums shrink-0" data-design-text-token="mono-sm">1</span>
+                <span class="font-label text-label-md text-ink truncate" data-design-text-token="label-md">PR-1042 Fix concurrency lock in payment worker</span>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-sm text-ink tabular-nums" data-design-text-token="mono-sm">24m review</p>
+                <p class="font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">auth-service</p>
+              </div>
+            </li>
+            <li class="px-gutter-lg py-3 flex items-center justify-between gap-gutter-md hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-6 font-mono text-mono-sm text-ink-2 tabular-nums shrink-0" data-design-text-token="mono-sm">2</span>
+                <span class="font-label text-label-md text-ink truncate" data-design-text-token="label-md">PR-1041 Upgrade React Query to v5</span>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-sm text-ink tabular-nums" data-design-text-token="mono-sm">1h 15m</p>
+                <p class="font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">frontend</p>
+              </div>
+            </li>
+            <li class="px-gutter-lg py-3 flex items-center justify-between gap-gutter-md hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-6 font-mono text-mono-sm text-ink-2 tabular-nums shrink-0" data-design-text-token="mono-sm">3</span>
+                <span class="font-label text-label-md text-ink truncate" data-design-text-token="label-md">PR-1040 Refactor webhook retry backoff</span>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-sm text-ink tabular-nums" data-design-text-token="mono-sm">42m review</p>
+                <p class="font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">billing-api</p>
+              </div>
+            </li>
+            <li class="px-gutter-lg py-3 flex items-center justify-between gap-gutter-md hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-6 font-mono text-mono-sm text-ink-2 tabular-nums shrink-0" data-design-text-token="mono-sm">4</span>
+                <span class="font-label text-label-md text-ink truncate" data-design-text-token="label-md">PR-1039 Add database index on audit logs</span>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-sm text-ink tabular-nums" data-design-text-token="mono-sm">18m review</p>
+                <p class="font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">core-db</p>
+              </div>
+            </li>
+            <li class="px-gutter-lg py-3 flex items-center justify-between gap-gutter-md hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-6 font-mono text-mono-sm text-ink-2 tabular-nums shrink-0" data-design-text-token="mono-sm">5</span>
+                <span class="font-label text-label-md text-ink truncate" data-design-text-token="label-md">PR-1038 Update session timeout policy</span>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-sm text-ink tabular-nums" data-design-text-token="mono-sm">55m review</p>
+                <p class="font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">gateway</p>
+              </div>
+            </li>
+            <li class="px-gutter-lg py-3 flex items-center justify-between gap-gutter-md hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-6 font-mono text-mono-sm text-ink-2 tabular-nums shrink-0" data-design-text-token="mono-sm">6</span>
+                <span class="font-label text-label-md text-ink truncate" data-design-text-token="label-md">PR-1037 Patch CVE in image processing lib</span>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-sm text-ink tabular-nums" data-design-text-token="mono-sm">12m review</p>
+                <p class="font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">media-service</p>
+              </div>
+            </li>
+            <li class="px-gutter-lg py-3 flex items-center justify-between gap-gutter-md hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-6 font-mono text-mono-sm text-ink-2 tabular-nums shrink-0" data-design-text-token="mono-sm">7</span>
+                <span class="font-label text-label-md text-ink truncate" data-design-text-token="label-md">PR-1036 Add OpenTelemetry span attributes</span>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-sm text-ink tabular-nums" data-design-text-token="mono-sm">31m review</p>
+                <p class="font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">observability</p>
+              </div>
+            </li>
+            <li class="px-gutter-lg py-3 flex items-center justify-between gap-gutter-md hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-6 font-mono text-mono-sm text-ink-2 tabular-nums shrink-0" data-design-text-token="mono-sm">8</span>
+                <span class="font-label text-label-md text-ink truncate" data-design-text-token="label-md">PR-1035 Migrate invoice PDF worker to Go</span>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-sm text-ink tabular-nums" data-design-text-token="mono-sm">48m review</p>
+                <p class="font-mono text-mono-sm text-ink-2" data-design-text-token="mono-sm">billing-api</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
